@@ -1,15 +1,19 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { SlidersHorizontal, X } from "lucide-react";
 
 import * as S from "./Filter.style";
 
 import { PRICE, SORT, CATEGORY_OPTIONS } from "@constants/filters";
+import { useGetProductMetaQuery } from "../../../../hooks/api/useGetProductMetaQuery";
 
 const Filter = ({ updateFilters, filters = {} }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const ABS_MIN = PRICE.MIN;
-  const ABS_MAX = PRICE.MAX;
+  const { data: metaResponse } = useGetProductMetaQuery();
+  const meta = metaResponse?.data;
+
+  const ABS_MIN = meta?.priceRange?.min ?? PRICE.MIN;
+  const ABS_MAX = meta?.priceRange?.max ?? PRICE.MAX;
   const MIN_GAP = PRICE.STEP;
 
   const {
@@ -19,17 +23,48 @@ const Filter = ({ updateFilters, filters = {} }) => {
     category = "",
   } = filters;
 
-  const sortOptions = [
+  // Auto-sync initial static filter prices with backend's dynamic priceRange when loaded
+  useEffect(() => {
+    if (meta?.priceRange) {
+      const { min, max } = meta.priceRange;
+      const updates = {};
+      if (filters.minPrice === PRICE.MIN || Number(filters.minPrice) < min) {
+        updates.minPrice = min;
+      }
+      if (filters.maxPrice === PRICE.MAX || Number(filters.maxPrice) > max) {
+        updates.maxPrice = max;
+      }
+      if (Object.keys(updates).length > 0) {
+        updateFilters(updates);
+      }
+    }
+  }, [meta?.priceRange, filters.minPrice, filters.maxPrice, updateFilters]);
+
+  const categoryOptions = [
+    { value: "", label: "All Categories" },
+    ...(meta?.categories || CATEGORY_OPTIONS.filter((c) => c.value !== "")),
+  ];
+
+  const sortOptions = meta?.sortOptions || [
     { value: SORT.LATEST, label: "Latest Arrivals" },
     { value: SORT.PRICE_DESC, label: "Price: High to Low" },
     { value: SORT.PRICE_ASC, label: "Price: Low to High" },
   ];
 
-  const getPercent = (value) =>
-    Math.round(((value - ABS_MIN) / (ABS_MAX - ABS_MIN)) * 100);
+  const getPercent = (value) => {
+    if (ABS_MAX <= ABS_MIN) return 0;
+    const clamped = Math.min(Math.max(Number(value), ABS_MIN), ABS_MAX);
+    return Math.round(((clamped - ABS_MIN) / (ABS_MAX - ABS_MIN)) * 100);
+  };
 
-  const minVal = minPrice === "" ? ABS_MIN : Number(minPrice);
-  const maxVal = maxPrice === "" ? ABS_MAX : Number(maxPrice);
+  const currentMin = minPrice === "" ? ABS_MIN : Number(minPrice);
+  const currentMax = maxPrice === "" ? ABS_MAX : Number(maxPrice);
+  const minVal = Math.min(Math.max(currentMin, ABS_MIN), ABS_MAX);
+  const maxVal = Math.max(Math.min(currentMax, ABS_MAX), ABS_MIN);
+
+  const leftPercent = getPercent(minVal);
+  const rightPercent = getPercent(maxVal);
+  const fillWidth = Math.max(0, rightPercent - leftPercent);
 
   const handleSortChange = (e) => {
     updateFilters({ sort: e.target.value });
@@ -85,8 +120,8 @@ const Filter = ({ updateFilters, filters = {} }) => {
                   <S.SliderTrack />
                   <S.RangeFill
                     style={{
-                      left: `${getPercent(minVal)}%`,
-                      width: `${getPercent(maxVal) - getPercent(minVal)}%`,
+                      left: `${leftPercent}%`,
+                      width: `${fillWidth}%`,
                     }}
                   />
                   <S.RangeInput
@@ -95,7 +130,7 @@ const Filter = ({ updateFilters, filters = {} }) => {
                     max={ABS_MAX}
                     value={minVal}
                     onChange={handleMinChange}
-                    style={{ zIndex: minVal > ABS_MAX - 100 ? "5" : "3" }}
+                    style={{ zIndex: minVal > ABS_MAX - MIN_GAP ? "5" : "3" }}
                   />
                   <S.RangeInput
                     type="range"
@@ -136,7 +171,7 @@ const Filter = ({ updateFilters, filters = {} }) => {
               <S.FilterGroup>
                 <S.Label>Category</S.Label>
                 <S.StyledSelect value={category} onChange={handleCategoryChange}>
-                  {CATEGORY_OPTIONS.map((option) => (
+                  {categoryOptions.map((option) => (
                     <option key={option.value} value={option.value}>
                       {option.label}
                     </option>

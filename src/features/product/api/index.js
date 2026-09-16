@@ -13,3 +13,8 @@ export const getProductColorsByName = async (productName) => {
   const endPoint = `/products/colors?name=${encodeURIComponent(productName)}`;
   return await api(endPoint);
 };
+
+export const getProductMeta = async () => {
+  return await api("/products/meta");
+};
+

@@ -117,7 +117,8 @@ export const SliderTrack = styled.div`
   position: absolute;
   top: 0;
   bottom: 0;
-  width: 90%;
+  left: 0;
+  width: 100%;
   background: rgba(0, 0, 0, 0.1);
   border-radius: 2px;
 `;
@@ -128,6 +129,7 @@ export const RangeFill = styled.div`
   bottom: 0;
   background: var(--text-primary);
   border-radius: 2px;
+  max-width: 100%;
 `;
 
 export const RangeInput = styled.input`
