@@ -45,3 +45,8 @@ export const resetPassword = async ({ token, newPassword }) => {
   });
 };
 
+export const getUserProfile = async () => {
+  return await api("/users/me");
+};
+
+

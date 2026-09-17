@@ -9,6 +9,8 @@ import {
 } from "lucide-react";
 import useAuthStore from "@app/store/authStore";
 
+import { ROUTES } from "@constants/routes";
+
 // Styled Components
 import { Nav, Brand, NavbarAnchor, ActionBtn } from "./Navbar.styles";
 
@@ -20,8 +22,9 @@ import { useCart } from "@features/cart/hooks/ui/useCart";
 // Navigation Links Configuration
 const NAV_LINKS = [
   { name: "Collections", path: "/" },
-  { name: "Cart", path: "/cart" },
-  { name: "Wishlist", path: "/wishlist" },
+  { name: "Orders", path: ROUTES.ORDERS.LIST },
+  { name: "Cart", path: ROUTES.CART },
+  { name: "Wishlist", path: ROUTES.WISHLIST.BASE },
 ];
 
 const Navbar = () => {
@@ -78,6 +81,13 @@ const Navbar = () => {
                 }}
               >
                 Collections
+              </NavbarAnchor>
+
+              <NavbarAnchor
+                to={ROUTES.ORDERS.LIST}
+                isScrolled={isScrolledFlag}
+              >
+                Orders
               </NavbarAnchor>
             </div>
 

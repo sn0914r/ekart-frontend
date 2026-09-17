@@ -1,68 +1,85 @@
+import { Link } from "react-router-dom";
+import { ArrowLeft } from "lucide-react";
+
 import useAuthStore from "../../store/authStore";
 import { useLogoutMutation } from "@features/auth/hooks/api/useLogoutMutation";
+import { useGetUserProfileQuery } from "@features/auth/hooks/api/useGetUserProfileQuery";
 
 import GuestProfile from "./components/GuestProfile/GuestProfile";
 import UserInfo from "./components/UserInfo/UserInfo";
-import ProfileActions from "./components/ProfileActions/ProfileActions";
+import UserStats from "./components/UserStats/UserStats";
+import RecentOrders from "./components/RecentOrders/RecentOrders";
+import Loader from "@shared/components/Loader/Loader";
 
 import { ROUTES } from "@constants/routes";
-import { ArrowLeft } from "lucide-react";
 import * as S from "./ProfilePage.styles";
 
 export default function Profile() {
   const { user } = useAuthStore();
   const logoutMutation = useLogoutMutation();
+  const {
+    data: profileResponse,
+    isLoading,
+    isError,
+    error,
+    refetch,
+  } = useGetUserProfileQuery();
 
   const handleLogout = () => {
     logoutMutation.mutate();
   };
 
   if (!user) {
-    return (
-      <S.ProfileWrapper style={{ position: 'relative' }}>
-        <div 
-          className="container" 
-          style={{ 
-            position: 'absolute', 
-            top: '4rem', 
-            left: 0, 
-            right: 0, 
-            zIndex: 10 
-          }}
-        >
-          <S.BackButton to={ROUTES.HOME}>
-            <ArrowLeft size={16} /> Continue Shopping
-          </S.BackButton>
-        </div>
-        <GuestProfile />
-      </S.ProfileWrapper>
-    );
+    return <GuestProfile />;
   }
 
+  const profileData = profileResponse?.data;
+  const currentUser = profileData?.user || user;
+  const stats = profileData?.stats;
+  const recentOrders = profileData?.recentOrders;
+
   return (
-    <S.ProfileWrapper>
-      <div
-        className="container"
-        style={{
-          display: "flex",
-          flexDirection: "column",
-          flex: 1,
-          paddingTop: "4rem",
-          paddingBottom: "4rem",
-        }}
-      >
-        <div style={{ marginBottom: '1rem' }}>
-          <S.BackButton to={ROUTES.HOME}>
+    <S.PageWrapper>
+      <div className="container">
+        <S.BackLinkWrapper>
+          <Link to={ROUTES.HOME}>
             <ArrowLeft size={16} /> Continue Shopping
-          </S.BackButton>
-        </div>
-        <S.ContentArea>
-          <S.ProfileCard>
-            <UserInfo user={user} />
-            <ProfileActions onLogout={handleLogout} />
-          </S.ProfileCard>
-        </S.ContentArea>
+          </Link>
+        </S.BackLinkWrapper>
+
+        <S.PageTitle>My Account</S.PageTitle>
+
+        {isLoading ? (
+          <Loader />
+        ) : isError ? (
+          <div className="row g-4 g-lg-5">
+            <div className="col-12 col-lg-4">
+              <UserInfo user={currentUser} onLogout={handleLogout} />
+            </div>
+            <div className="col-12 col-lg-8">
+              <S.ErrorStateCard>
+                <S.ErrorMessage>
+                  {error?.message || "Failed to load account details."}
+                </S.ErrorMessage>
+                <S.RetryButton type="button" onClick={() => refetch()}>
+                  Try Again
+                </S.RetryButton>
+              </S.ErrorStateCard>
+            </div>
+          </div>
+        ) : (
+          <div className="row g-4 g-lg-5">
+            <div className="col-12 col-lg-4">
+              <UserInfo user={currentUser} onLogout={handleLogout} />
+            </div>
+
+            <div className="col-12 col-lg-8">
+              <UserStats stats={stats} />
+              <RecentOrders orders={recentOrders} />
+            </div>
+          </div>
+        )}
       </div>
-    </S.ProfileWrapper>
+    </S.PageWrapper>
   );
 }
