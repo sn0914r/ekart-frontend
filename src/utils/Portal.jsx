@@ -1,30 +1,24 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { createPortal } from "react-dom";
 
+function createWrapperAndAppendToBody(wrapperId) {
+  const wrapperElement = document.createElement("div");
+  wrapperElement.setAttribute("id", wrapperId);
+  document.body.appendChild(wrapperElement);
+  return wrapperElement;
+}
+
 const Portal = ({ children, wrapperId = "portal-wrapper" }) => {
-  const [wrapperElement, setWrapperElement] = useState(null);
-
-  useEffect(() => {
+  const [wrapperElement] = useState(() => {
+    if (typeof document === "undefined") return null;
     let element = document.getElementById(wrapperId);
-    let systemCreated = false;
-
     if (!element) {
-      systemCreated = true;
-      element = document.createElement("div");
-      element.setAttribute("id", wrapperId);
-      document.body.appendChild(element);
+      element = createWrapperAndAppendToBody(wrapperId);
     }
+    return element;
+  });
 
-    setWrapperElement(element);
-
-    return () => {
-      if (systemCreated && element.parentNode) {
-        element.parentNode.removeChild(element);
-      }
-    };
-  }, [wrapperId]);
-
-  if (wrapperElement === null) return null;
+  if (!wrapperElement) return null;
 
   return createPortal(children, wrapperElement);
 };

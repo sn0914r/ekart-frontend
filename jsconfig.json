@@ -3,7 +3,8 @@
     "baseUrl": "src",
     "paths": {
       "@shared/*": ["shared/*"],
-      "@features/*": ["features/*"],
+      "@modules/*": ["modules/*"],
+      "@features/*": ["modules/*"],
       "@lib/*": ["lib/*"],
       "@assets/*": ["assets/*"],
       "@utils/*": ["utils/*"],
