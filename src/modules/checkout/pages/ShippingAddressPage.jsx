@@ -8,6 +8,7 @@ import shippingLayoutImage from "@assets/shipping-label-layout.png";
 
 const S = {
   FullHeightContainer: styled.div`
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
@@ -33,14 +34,19 @@ const S = {
   `,
   HeaderOverlay: styled.div`
     position: absolute;
-    top: 4rem;
+    top: 2rem;
     left: 0;
     right: 0;
     z-index: 10;
+    pointer-events: none;
 
     @media (max-width: 991px) {
-      top: 2rem;
+      top: 1.5rem;
     }
+  `,
+  HeaderInner: styled.div`
+    display: inline-block;
+    pointer-events: auto;
   `,
   FormContent: styled.div`
     width: 100%;
@@ -78,15 +84,17 @@ const S = {
 
 const ShippingAddressPage = () => {
   return (
-    <S.FullHeightContainer
-      className="container-fluid p-0"
-      style={{ position: "relative" }}
-    >
-      <S.RowWrapper className="row g-0">
-        <div className="col-12 col-lg-6 order-2 order-lg-1 position-relative">
-          <S.HeaderOverlay className="container">
+    <S.FullHeightContainer className="container-fluid p-0">
+      <S.HeaderOverlay>
+        <div className="container">
+          <S.HeaderInner>
             <CheckoutHeader />
-          </S.HeaderOverlay>
+          </S.HeaderInner>
+        </div>
+      </S.HeaderOverlay>
+
+      <S.RowWrapper className="row g-0">
+        <div className="col-12 col-lg-6 order-2 order-lg-1">
           <S.FormSection>
             <S.FormContent>
               <ShippingAddressHeader />

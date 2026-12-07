@@ -11,13 +11,13 @@ import {
 
 const S = {
   PageWrapper: styled.div`
-    padding: 3rem 0;
+    padding: 2rem 0 4rem;
     min-height: 80vh;
     min-height: 80dvh;
     background-color: var(--bg-primary);
 
-    @media (max-width: 768px) {
-      padding: 1.5rem 0;
+    @media (max-width: 991px) {
+      padding: 1.5rem 0 2rem;
     }
   `,
   LoaderWrapper: styled.div`

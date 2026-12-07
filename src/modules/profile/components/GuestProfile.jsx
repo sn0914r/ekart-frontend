@@ -1,11 +1,13 @@
 import styled from "@emotion/styled";
 import { Link } from "react-router-dom";
-import { ArrowRight, User } from "lucide-react";
+import { ArrowLeft, ArrowRight, User } from "lucide-react";
 import { ROUTES } from "@constants/routes";
+import { useBackNavigation } from "@shared/hooks";
 import profileLayoutImage from "@assets/profile-layout.png";
 
 const S = {
   FullHeightContainer: styled.div`
+    position: relative;
     min-height: 100vh;
     min-height: 100dvh;
     width: 100%;
@@ -31,6 +33,7 @@ const S = {
     }
   `,
   ContentSection: styled.div`
+    position: relative;
     height: 100vh;
     height: 100dvh;
     width: 100%;
@@ -63,6 +66,39 @@ const S = {
         opacity: 1;
         transform: translateY(0);
       }
+    }
+  `,
+  TopNavOverlay: styled.div`
+    position: absolute;
+    top: 2rem;
+    left: 0;
+    right: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    @media (max-width: 991px) {
+      top: 1.5rem;
+    }
+  `,
+  BackButton: styled.button`
+    pointer-events: auto;
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--text-secondary);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    font-weight: 600;
+    cursor: pointer;
+    transition: color 0.2s ease;
+
+    &:hover {
+      color: var(--text-primary);
     }
   `,
   IconWrapper: styled.div`
@@ -120,8 +156,18 @@ const S = {
 };
 
 const GuestProfile = () => {
+  const goBack = useBackNavigation(ROUTES.HOME);
+
   return (
     <S.FullHeightContainer className="container-fluid p-0">
+      <S.TopNavOverlay>
+        <div className="container">
+          <S.BackButton type="button" onClick={goBack}>
+            <ArrowLeft size={16} /> Continue Shopping
+          </S.BackButton>
+        </div>
+      </S.TopNavOverlay>
+
       <S.RowWrapper className="row g-0">
         <div className="col-12 col-lg-6">
           <S.ContentSection>

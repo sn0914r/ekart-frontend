@@ -16,12 +16,16 @@ import Button from "@shared/components/Button";
 
 const S = {
   PageWrapper: styled.div`
-    padding: 4rem 0;
+    padding: 2rem 0 4rem;
     min-height: 90vh;
     min-height: 90dvh;
     background-color: var(--bg-primary);
     opacity: 0;
     animation: fadeIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+
+    @media (max-width: 991px) {
+      padding: 1.5rem 0 2rem;
+    }
 
     @keyframes fadeIn {
       to {

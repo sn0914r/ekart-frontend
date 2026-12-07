@@ -23,7 +23,7 @@ const S = {
     padding: 0;
     cursor: pointer;
     position: absolute;
-    top: 1rem;
+    top: 0;
     left: 0;
     text-decoration: none;
     color: var(--text-secondary);

@@ -5,17 +5,19 @@ import { ROUTES } from "@constants/routes";
 
 const S = {
   BackLinkWrapper: styled.div`
+    display: flex;
+    align-items: center;
     margin-bottom: 1rem;
   `,
   BackButton: styled.button`
     background: none;
     border: none;
     padding: 0;
-    display: inline-flex;
+    display: flex;
     align-items: center;
-    gap: 0.4rem;
+    gap: 0.5rem;
     font-family: var(--font-sans);
-    font-size: 0.8rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -24,7 +26,7 @@ const S = {
     transition: color 0.2s ease;
 
     &:hover {
-      color: var(--color-black);
+      color: var(--text-primary);
     }
   `,
   PageTitle: styled.h1`
