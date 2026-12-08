@@ -1,5 +1,5 @@
-import useAuthStore from "./store/authStore";
-import InitialLoadingPage from "./pages/InitialLoadingPage/InitialLoadingPage";
+import useAuthStore from "./authStore";
+import { InitialLoadingPage } from "./pages";
 import Router from "./Router";
 
 export default function AppRouter() {
