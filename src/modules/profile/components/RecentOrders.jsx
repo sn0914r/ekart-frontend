@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
 import { Link } from "react-router-dom";
-import { ArrowRight, ShoppingBag } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { ROUTES } from "@constants/routes";
 import OrderStatusBadge from "@modules/order/components/OrderStatusBadge";
 
@@ -12,8 +12,10 @@ const S = {
   SectionHeader: styled.div`
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
+    padding-bottom: 0.75rem;
     margin-bottom: 1.25rem;
+    border-bottom: 1px solid var(--color-border-light);
   `,
   SectionTitle: styled.h2`
     font-family: var(--font-serif);
@@ -28,163 +30,128 @@ const S = {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-    font-size: 0.75rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
     text-transform: uppercase;
     letter-spacing: var(--letter-spacing-loose);
     color: var(--text-secondary);
     text-decoration: none;
     font-weight: 600;
-    transition: color 0.2s ease;
+    opacity: 0.7;
+    transition: opacity 0.2s ease, color 0.2s ease;
 
     &:hover {
+      opacity: 1;
       color: var(--text-primary);
     }
   `,
-  OrdersGrid: styled.div`
+  OrdersList: styled.div`
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  `,
+  OrderRow: styled(Link)`
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 1rem;
+    grid-template-columns: 1.4fr 1.5fr auto;
+    align-items: center;
+    gap: 1.25rem;
+    padding: 1.15rem 1.35rem;
+    background: var(--bg-primary);
+    border: 1px solid var(--color-border-light);
+    border-radius: 4px;
+    text-decoration: none;
+    color: inherit;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+
+    &:hover {
+      border-color: var(--color-subtle-border);
+      background-color: var(--color-subtle-bg);
+    }
 
     @media (max-width: 768px) {
       grid-template-columns: 1fr;
+      gap: 0.85rem;
+      padding: 1.15rem;
     }
   `,
-  CardWrapper: styled.div`
-    background: var(--bg-primary, #ffffff);
-    border: 1px solid var(--color-border-light, #e5e5e5);
-    border-radius: 8px;
-    overflow: hidden;
+  OrderIdentity: styled.div`
     display: flex;
     flex-direction: column;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-    transition:
-      box-shadow 0.2s ease,
-      transform 0.2s ease;
-
-    &:hover {
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-      transform: translateY(-1px);
-    }
-  `,
-  CardContent: styled.div`
-    padding: 1rem 1.25rem;
-    flex: 1;
-  `,
-  CardHeader: styled.div`
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 0.75rem;
+    gap: 0.2rem;
   `,
   OrderId: styled.span`
     font-family: var(--font-sans);
     font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.05em;
+    font-weight: 600;
+    letter-spacing: 0.04em;
     color: var(--text-primary);
   `,
-  OrderDate: styled.span`
+  OrderMeta: styled.span`
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.78rem;
     color: var(--text-secondary);
-  `,
-  Divider: styled.div`
-    height: 1px;
-    background-color: var(--color-border-light, #e5e5e5);
-    width: 100%;
-  `,
-  StatusRow: styled.div`
-    display: flex;
-    align-items: flex-start;
-    justify-content: space-between;
-    padding: 0.75rem 0;
+    opacity: 0.65;
   `,
   StatusGroup: styled.div`
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.25rem;
-  `,
-  StatusLabel: styled.span`
-    font-family: var(--font-sans);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 700;
-    color: var(--text-primary);
-  `,
-  TotalRow: styled.div`
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 0;
-  `,
-  ItemCount: styled.div`
-    display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 0.5rem;
-    font-family: var(--font-sans);
-    font-size: 0.85rem;
-    color: var(--text-primary);
-    font-weight: 500;
   `,
-  TotalPriceBox: styled.div`
+  OrderTotalCol: styled.div`
     display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.15rem;
-  `,
-  TotalLabel: styled.span`
-    font-family: var(--font-sans);
-    font-size: 0.65rem;
-    text-transform: uppercase;
-    letter-spacing: 0.1em;
-    font-weight: 600;
-    color: var(--text-secondary);
+    align-items: center;
+    justify-content: flex-end;
+    gap: 1.25rem;
+
+    @media (max-width: 768px) {
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-border-light);
+    }
   `,
   TotalAmount: styled.span`
     font-family: var(--font-serif);
-    font-size: 1.1rem;
-    font-weight: 600;
+    font-size: 1.2rem;
+    font-weight: 500;
     color: var(--text-primary);
+    white-space: nowrap;
   `,
-  FooterLink: styled(Link)`
-    display: flex;
+  ViewArrow: styled.span`
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    padding: 0.75rem 1.25rem;
-    background-color: var(--bg-primary, #ffffff);
-    text-decoration: none;
+    gap: 0.3rem;
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
-    color: var(--text-primary);
-    transition: background-color 0.2s ease;
-
-    &:hover {
-      background-color: var(--color-subtle-bg, #f9fafb);
-    }
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    opacity: 0.7;
   `,
   EmptyCard: styled.div`
     text-align: center;
     padding: 3rem 1.5rem;
-    border: 1px dashed var(--color-border-light, #eeeeee);
-    border-radius: 8px;
-    background-color: var(--color-subtle-bg, #f9f9f9);
-    color: var(--text-secondary);
+    border: 1px solid var(--color-border-light);
+    border-radius: 4px;
+    background-color: var(--color-subtle-bg);
     font-size: 0.9rem;
 
     p {
-      margin-bottom: 1rem;
+      margin-bottom: 1.25rem;
       color: var(--text-secondary);
+      opacity: 0.75;
     }
 
     a {
-      color: var(--color-black);
-      text-decoration: underline;
+      display: inline-block;
+      padding: 0.75rem 1.5rem;
+      background-color: var(--color-black);
+      color: var(--bg-white);
+      text-decoration: none;
       text-transform: uppercase;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
+      font-size: 0.75rem;
+      letter-spacing: 0.14em;
       font-weight: 600;
     }
   `,
@@ -210,7 +177,7 @@ const RecentOrders = ({ orders = [] }) => {
       <S.SectionHeader>
         <S.SectionTitle>Recent Orders</S.SectionTitle>
         <S.ViewAllLink to={ROUTES.ORDERS.LIST}>
-          View all orders
+          View All
           <ArrowRight size={13} />
         </S.ViewAllLink>
       </S.SectionHeader>
@@ -221,64 +188,44 @@ const RecentOrders = ({ orders = [] }) => {
           <Link to={ROUTES.HOME}>Start Shopping</Link>
         </S.EmptyCard>
       ) : (
-        <S.OrdersGrid>
+        <S.OrdersList>
           {orders.map((order) => {
             const orderTargetId = order.id || order._id || order.orderId;
             const items = order.itemsCount || 1;
+            const shortId =
+              order.orderId ||
+              orderTargetId.substring(orderTargetId.length - 6).toUpperCase();
 
             return (
-              <S.CardWrapper key={orderTargetId}>
-                <S.CardContent>
-                  <S.CardHeader>
-                    <S.OrderId>
-                      Order #
-                      {order.orderId ||
-                        orderTargetId
-                          .substring(orderTargetId.length - 6)
-                          .toUpperCase()}
-                    </S.OrderId>
-                    <S.OrderDate>{formatDate(order.createdAt)}</S.OrderDate>
-                  </S.CardHeader>
+              <S.OrderRow
+                key={orderTargetId}
+                to={ROUTES.ORDERS.VIEW(orderTargetId)}
+              >
+                <S.OrderIdentity>
+                  <S.OrderId>Order #{shortId}</S.OrderId>
+                  <S.OrderMeta>
+                    {formatDate(order.createdAt)} · {items}{" "}
+                    {items === 1 ? "Item" : "Items"}
+                  </S.OrderMeta>
+                </S.OrderIdentity>
 
-                  <S.Divider />
+                <S.StatusGroup>
+                  <OrderStatusBadge status={order.orderStatus} />
+                  <OrderStatusBadge status={order.paymentStatus} />
+                </S.StatusGroup>
 
-                  <S.StatusRow>
-                    <S.StatusGroup>
-                      <S.StatusLabel>Status</S.StatusLabel>
-                      <OrderStatusBadge status={order.orderStatus} />
-                    </S.StatusGroup>
-                    <S.StatusGroup>
-                      <S.StatusLabel>Payment</S.StatusLabel>
-                      <OrderStatusBadge status={order.paymentStatus} />
-                    </S.StatusGroup>
-                  </S.StatusRow>
-
-                  <S.Divider />
-
-                  <S.TotalRow>
-                    <S.ItemCount>
-                      <ShoppingBag size={16} strokeWidth={1.5} />
-                      {items} {items === 1 ? "Item" : "Items"}
-                    </S.ItemCount>
-                    <S.TotalPriceBox>
-                      <S.TotalLabel>Total</S.TotalLabel>
-                      <S.TotalAmount>
-                        ₹{Number(order.subTotal || 0).toLocaleString()}
-                      </S.TotalAmount>
-                    </S.TotalPriceBox>
-                  </S.TotalRow>
-                </S.CardContent>
-
-                <S.Divider />
-
-                <S.FooterLink to={ROUTES.ORDERS.VIEW(orderTargetId)}>
-                  <span>View Order Details</span>
-                  <ArrowRight size={15} />
-                </S.FooterLink>
-              </S.CardWrapper>
+                <S.OrderTotalCol>
+                  <S.TotalAmount>
+                    ₹{Number(order.subTotal || 0).toLocaleString()}
+                  </S.TotalAmount>
+                  <S.ViewArrow>
+                    Details <ArrowRight size={14} />
+                  </S.ViewArrow>
+                </S.OrderTotalCol>
+              </S.OrderRow>
             );
           })}
-        </S.OrdersGrid>
+        </S.OrdersList>
       )}
     </S.SectionWrapper>
   );

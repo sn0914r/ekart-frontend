@@ -1,7 +1,6 @@
 import styled from "@emotion/styled";
-import { useNavigate, useLocation } from "react-router-dom";
+import { Link, useNavigate, useLocation } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { useBackNavigation } from "@shared/hooks/useBackNavigation";
 import { ROUTES } from "@constants/routes";
 
 const S = {
@@ -17,7 +16,7 @@ const S = {
     min-height: 50vh;
     min-height: 50dvh;
   `,
-  BackLink: styled.button`
+  BackLink: styled(Link)`
     background: none;
     border: none;
     padding: 0;
@@ -81,11 +80,10 @@ const AuthPrompt = ({
 }) => {
   const navigate = useNavigate();
   const location = useLocation();
-  const goBack = useBackNavigation(ROUTES.HOME);
 
   return (
     <S.EmptyState>
-      <S.BackLink onClick={goBack}>
+      <S.BackLink to={ROUTES.HOME}>
         <ArrowLeft size={16} /> Continue Shopping
       </S.BackLink>
       <S.PageTitle>{title}</S.PageTitle>

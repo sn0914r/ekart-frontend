@@ -1,4 +1,5 @@
 import styled from "@emotion/styled";
+import { ROUTES } from "@constants/routes";
 import {
   CheckoutHeader,
   ShippingAddressHeader,
@@ -88,7 +89,7 @@ const ShippingAddressPage = () => {
       <S.HeaderOverlay>
         <div className="container">
           <S.HeaderInner>
-            <CheckoutHeader />
+            <CheckoutHeader to={ROUTES.CHECKOUT.BASE} />
           </S.HeaderInner>
         </div>
       </S.HeaderOverlay>

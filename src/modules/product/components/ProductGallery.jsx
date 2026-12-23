@@ -3,11 +3,17 @@ import styled from "@emotion/styled";
 
 const S = {
   GalleryContainer: styled.div`
+    position: relative;
     display: flex;
     flex-direction: row;
     gap: 1.5rem;
     width: 100%;
     align-items: flex-start;
+
+    @media (min-width: 992px) {
+      padding-right: ${(props) =>
+        props.$hasThumbnails ? "calc(80px + 1.5rem)" : "0"};
+    }
 
     @media (max-width: 991px) {
       flex-direction: column-reverse;
@@ -42,6 +48,20 @@ const S = {
     gap: 1rem;
     width: 80px;
 
+    @media (min-width: 992px) {
+      position: absolute;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      overflow-y: auto;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+    }
+
     @media (max-width: 991px) {
       flex-direction: row;
       width: 100%;
@@ -58,6 +78,7 @@ const S = {
   Thumbnail: styled.img`
     width: 80px;
     height: 100px;
+    flex-shrink: 0;
     object-fit: cover;
     border-radius: 4px;
     cursor: pointer;
@@ -98,7 +119,7 @@ const ProductGallery = ({ images = [] }) => {
   }
 
   return (
-    <S.GalleryContainer>
+    <S.GalleryContainer $hasThumbnails={images.length > 1}>
       <S.MainImageWrapper>
         <S.MainImage src={activeImage} alt="Product Viewer" loading="lazy" />
       </S.MainImageWrapper>

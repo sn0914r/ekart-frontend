@@ -18,29 +18,33 @@ const S = {
     background-color: var(--bg-primary);
 
     @media (max-width: 991px) {
-      padding: 1.5rem 0 2rem;
+      padding: 1.5rem 0 2.5rem;
     }
   `,
   BackLinkWrapper: styled.div`
+    display: flex;
+    align-items: center;
     margin-bottom: 1rem;
+  `,
+  BackButton: styled(Link)`
+    background: none;
+    border: none;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-secondary);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
 
-    a {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-family: var(--font-sans);
-      font-size: 0.8rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--text-secondary);
-      cursor: pointer;
-      text-decoration: none;
-      transition: color 0.2s ease;
-
-      &:hover {
-        color: var(--color-black);
-      }
+    &:hover {
+      color: var(--text-primary);
     }
   `,
   PageTitle: styled.h1`
@@ -50,13 +54,18 @@ const S = {
     text-transform: uppercase;
     letter-spacing: -0.02em;
     color: var(--text-primary);
+
+    @media (max-width: 576px) {
+      font-size: 1.75rem;
+      margin-bottom: 1.5rem;
+    }
   `,
   ErrorStateCard: styled.div`
-    background: var(--bg-primary);
-    border: 1px solid var(--color-border-light, #eee);
+    background: var(--color-subtle-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: 4px;
     padding: 3rem 2rem;
     text-align: center;
-    border-radius: 4px;
   `,
   ErrorMessage: styled.p`
     color: var(--text-secondary);
@@ -67,16 +76,16 @@ const S = {
     background: var(--color-black);
     color: var(--bg-white);
     border: none;
-    padding: 0.75rem 1.5rem;
-    font-size: 0.8rem;
+    padding: 0.85rem 1.75rem;
+    font-size: 0.75rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.12em;
     cursor: pointer;
     transition: opacity 0.2s ease;
 
     &:hover {
-      opacity: 0.9;
+      opacity: 0.85;
     }
   `,
 };
@@ -109,9 +118,9 @@ export default function ProfilePage() {
     <S.PageWrapper>
       <div className="container">
         <S.BackLinkWrapper>
-          <Link to={ROUTES.HOME}>
+          <S.BackButton to={ROUTES.HOME}>
             <ArrowLeft size={16} /> Continue Shopping
-          </Link>
+          </S.BackButton>
         </S.BackLinkWrapper>
 
         <S.PageTitle>My Account</S.PageTitle>

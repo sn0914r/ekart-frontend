@@ -1,6 +1,7 @@
 import React from "react";
 import styled from "@emotion/styled";
 import { keyframes } from "@emotion/react";
+import { ROUTES } from "@constants/routes";
 import { usePaymentWorkflow } from "../hooks";
 import { CheckoutHeader, CheckoutSidebar } from "../components";
 import { PAYMENT_METHODS } from "../checkout.constants";
@@ -20,56 +21,75 @@ const S = {
       padding: 1.5rem 0 2rem;
     }
   `,
-  Title: styled.h1`
+  Title: styled.h2`
     font-family: var(--font-serif);
-    font-weight: 400;
-    letter-spacing: var(--letter-spacing-loose);
-    text-transform: uppercase;
-    color: var(--text-primary);
-    margin-bottom: 3rem;
     font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
   `,
-  MethodCard: styled.div`
-    background: var(--bg-primary);
-    border: var(--border-fine);
+  MethodGrid: styled.div`
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+  `,
+  MethodCard: styled.button`
+    width: 100%;
+    text-align: left;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    border: 1px solid ${(props) => (props.$selected ? "#000" : "#e0e0e0")};
+    border-radius: 8px;
     padding: 1.5rem;
+    height: 100%;
     cursor: pointer;
     transition: all 0.2s ease;
-    height: 100%;
+    background-color: ${(props) => (props.$selected ? "#fafafa" : "#fff")};
+    box-shadow: ${(props) =>
+      props.$selected ? "0 4px 12px rgba(0, 0, 0, 0.05)" : "none"};
 
     &:hover {
-      background: var(--color-subtle-bg);
+      border-color: ${(props) => (props.$selected ? "#000" : "#ccc")};
     }
 
-    ${({ $selected }) =>
-      $selected &&
-      `
-      box-shadow: inset 0 0 0 1px var(--color-black);
-      background: var(--color-subtle-bg);
-    `}
+    &::after {
+      content: "✓";
+      position: absolute;
+      top: 1rem;
+      right: 1rem;
+      width: 24px;
+      height: 24px;
+      background: #000;
+      color: #fff;
+      border-radius: 50%;
+      display: ${(props) => (props.$selected ? "flex" : "none")};
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
   `,
   MethodIconWrapper: styled.div`
-    color: var(--color-black);
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: var(--color-subtle-bg);
+    color: var(--text-primary);
     display: flex;
     align-items: center;
     justify-content: center;
+    padding-top: 0.15rem;
+    flex-shrink: 0;
   `,
-  MethodName: styled.h3`
-    margin: 0;
+  MethodName: styled.h4`
     font-family: var(--font-serif);
-    font-size: 1.25rem;
-    font-weight: 500;
+    font-size: 1.1rem;
+    margin: 0 0 0.35rem 0;
     color: var(--text-primary);
   `,
   MethodDescription: styled.p`
-    margin: 4px 0 0;
-    font-family: var(--font-sans);
-    font-size: 0.875rem;
+    margin: 0;
     color: var(--text-secondary);
+    font-size: 0.9rem;
+    line-height: 1.5;
   `,
   WaitingSpinner: styled.div`
     width: 56px;
@@ -126,39 +146,38 @@ const PaymentMethodsPage = () => {
   return (
     <S.PageWrapper>
       <div className="container">
-        <CheckoutHeader />
+        <CheckoutHeader to={ROUTES.CHECKOUT.BASE} />
 
         <div className="row g-4 g-lg-5">
           <div className="col-12 col-lg-8">
             <S.Title>Select Payment Method</S.Title>
 
-            <div className="row g-3">
+            <S.MethodGrid>
               {PAYMENT_METHODS.map((method) => {
                 const Icon = method.icon;
+                const isSelected = selectedMethod === method.id;
                 return (
-                  <div key={method.id} className="col-12">
-                    <S.MethodCard
-                      $selected={selectedMethod === method.id}
-                      onClick={() => setSelectedMethod(method.id)}
-                    >
-                      <div className="row align-items-center w-100 m-0">
-                        <div className="col-auto ps-0">
-                          <S.MethodIconWrapper>
-                            <Icon size={24} />
-                          </S.MethodIconWrapper>
-                        </div>
-                        <div className="col pe-0">
-                          <S.MethodName>{method.name}</S.MethodName>
-                          <S.MethodDescription>
-                            {method.description}
-                          </S.MethodDescription>
-                        </div>
-                      </div>
-                    </S.MethodCard>
-                  </div>
+                  <S.MethodCard
+                    key={method.id}
+                    type="button"
+                    $selected={isSelected}
+                    onClick={() => setSelectedMethod(method.id)}
+                    aria-pressed={isSelected}
+                  >
+                    <S.MethodIconWrapper>
+                      <Icon size={20} strokeWidth={1.6} />
+                    </S.MethodIconWrapper>
+
+                    <div>
+                      <S.MethodName>{method.name}</S.MethodName>
+                      <S.MethodDescription>
+                        {method.description}
+                      </S.MethodDescription>
+                    </div>
+                  </S.MethodCard>
                 );
               })}
-            </div>
+            </S.MethodGrid>
           </div>
 
           <div className="col-12 col-lg-4">

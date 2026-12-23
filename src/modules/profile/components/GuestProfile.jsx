@@ -2,7 +2,6 @@ import styled from "@emotion/styled";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ArrowRight, User } from "lucide-react";
 import { ROUTES } from "@constants/routes";
-import { useBackNavigation } from "@shared/hooks";
 import profileLayoutImage from "@assets/profile-layout.png";
 
 const S = {
@@ -80,12 +79,13 @@ const S = {
       top: 1.5rem;
     }
   `,
-  BackButton: styled.button`
+  BackButton: styled(Link)`
     pointer-events: auto;
     background: none;
     border: none;
     padding: 0;
     color: var(--text-secondary);
+    text-decoration: none;
     display: inline-flex;
     align-items: center;
     gap: 0.5rem;
@@ -156,13 +156,11 @@ const S = {
 };
 
 const GuestProfile = () => {
-  const goBack = useBackNavigation(ROUTES.HOME);
-
   return (
     <S.FullHeightContainer className="container-fluid p-0">
       <S.TopNavOverlay>
         <div className="container">
-          <S.BackButton type="button" onClick={goBack}>
+          <S.BackButton to={ROUTES.HOME}>
             <ArrowLeft size={16} /> Continue Shopping
           </S.BackButton>
         </div>

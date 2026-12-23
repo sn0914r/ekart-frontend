@@ -11,13 +11,29 @@ import {
 
 const S = {
   PageWrapper: styled.div`
-    padding: 2rem 0 4rem;
-    min-height: 80vh;
-    min-height: 80dvh;
+    padding: 2rem 0;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
     background-color: var(--bg-primary);
 
     @media (max-width: 991px) {
-      padding: 1.5rem 0 2rem;
+      padding: 1.5rem 0 2.5rem;
+    }
+  `,
+  Container: styled.div`
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  `,
+  MainContent: styled.div`
+    margin: auto 0;
+    padding: 1rem 0;
+
+    @media (max-width: 991px) {
+      margin: 0;
+      padding: 0;
     }
   `,
   LoaderWrapper: styled.div`
@@ -36,7 +52,11 @@ const S = {
   InfoColumn: styled.div`
     display: flex;
     flex-direction: column;
-    gap: 2.5rem;
+    gap: 2rem;
+
+    @media (min-width: 992px) {
+      height: 100%;
+    }
   `,
 };
 
@@ -70,22 +90,24 @@ const ProductPage = () => {
 
   return (
     <S.PageWrapper>
-      <div className="container">
+      <S.Container className="container">
         <ProductPageHeader />
 
-        <div className="row g-4 gy-5">
-          <div className="col-12 col-lg-6">
-            <ProductGallery images={product.images || []} />
-          </div>
+        <S.MainContent>
+          <div className="row g-4 gy-5">
+            <div className="col-12 col-lg-6">
+              <ProductGallery images={product.images || []} />
+            </div>
 
-          <div className="col-12 col-lg-6 ps-lg-5">
-            <S.InfoColumn>
-              <ProductInfo product={product} />
-              <ProductActions product={product} colors={colors} />
-            </S.InfoColumn>
+            <div className="col-12 col-lg-6 ps-lg-5">
+              <S.InfoColumn>
+                <ProductInfo product={product} />
+                <ProductActions product={product} colors={colors} />
+              </S.InfoColumn>
+            </div>
           </div>
-        </div>
-      </div>
+        </S.MainContent>
+      </S.Container>
     </S.PageWrapper>
   );
 };

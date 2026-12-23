@@ -1,13 +1,14 @@
 import styled from "@emotion/styled";
+import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { useBackNavigation } from "@shared/hooks/useBackNavigation";
 import { ROUTES } from "@constants/routes";
 
 const S = {
-  BackLink: styled.button`
+  BackLink: styled(Link)`
     background: none;
     border: none;
     color: var(--text-secondary);
+    text-decoration: none;
     display: flex;
     align-items: center;
     gap: 0.5rem;
@@ -26,11 +27,9 @@ const S = {
   `,
 };
 
-const CheckoutHeader = () => {
-  const goBack = useBackNavigation(ROUTES.CART);
-
+const CheckoutHeader = ({ to = ROUTES.CART }) => {
   return (
-    <S.BackLink onClick={goBack}>
+    <S.BackLink to={to}>
       <ArrowLeft size={14} /> Back
     </S.BackLink>
   );
