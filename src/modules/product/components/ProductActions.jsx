@@ -9,6 +9,11 @@ const S = {
     display: flex;
     flex-direction: column;
     width: 100%;
+    flex: 1;
+  `,
+  BottomActions: styled.div`
+    margin-top: auto;
+    padding-top: 1.25rem;
   `,
   OptionGroup: styled.div`
     margin-bottom: 1.5rem;
@@ -223,41 +228,43 @@ const ProductActions = ({ product, colors = [] }) => {
         </S.OptionGroup>
       )}
 
-      {/* Stock Status */}
-      <S.StockWrapper>
-        <S.StockBadge $outOfStock={outOfStock}>
-          {outOfStock
-            ? "Out of Stock"
-            : `In Stock (${product.stock} available)`}
-        </S.StockBadge>
-      </S.StockWrapper>
+      <S.BottomActions>
+        {/* Stock Status */}
+        <S.StockWrapper>
+          <S.StockBadge $outOfStock={outOfStock}>
+            {outOfStock
+              ? "Out of Stock"
+              : `In Stock (${product.stock} available)`}
+          </S.StockBadge>
+        </S.StockWrapper>
 
-      {/* Actions */}
-      {!isAuthenticated ? (
-        <S.ActionBtn onClick={() => navigate("/auth/login")}>
-          <Lock size={16} /> Login to Add to Cart
-        </S.ActionBtn>
-      ) : isAdded ? (
-        <S.ActionBtn
-          onClick={handleRemoveFromCart}
-          disabled={isRemovingFromCart}
-          $variant="danger"
-        >
-          {isRemovingFromCart ? "REMOVING..." : "REMOVE FROM CART"}
-        </S.ActionBtn>
-      ) : outOfStock ? (
-        <S.ActionBtn disabled>OUT OF STOCK</S.ActionBtn>
-      ) : (
-        <S.ActionBtn onClick={handleAddToCart} disabled={isAddingToCart}>
-          {isAddingToCart ? (
-            "ADDING..."
-          ) : (
-            <>
-              ADD TO CART <ShoppingBag size={18} />
-            </>
-          )}
-        </S.ActionBtn>
-      )}
+        {/* Actions */}
+        {!isAuthenticated ? (
+          <S.ActionBtn onClick={() => navigate("/auth/login")}>
+            <Lock size={16} /> Login to Add to Cart
+          </S.ActionBtn>
+        ) : isAdded ? (
+          <S.ActionBtn
+            onClick={handleRemoveFromCart}
+            disabled={isRemovingFromCart}
+            $variant="danger"
+          >
+            {isRemovingFromCart ? "REMOVING..." : "REMOVE FROM CART"}
+          </S.ActionBtn>
+        ) : outOfStock ? (
+          <S.ActionBtn disabled>OUT OF STOCK</S.ActionBtn>
+        ) : (
+          <S.ActionBtn onClick={handleAddToCart} disabled={isAddingToCart}>
+            {isAddingToCart ? (
+              "ADDING..."
+            ) : (
+              <>
+                ADD TO CART <ShoppingBag size={18} />
+              </>
+            )}
+          </S.ActionBtn>
+        )}
+      </S.BottomActions>
     </S.ActionsContainer>
   );
 };

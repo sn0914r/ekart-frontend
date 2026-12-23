@@ -1,6 +1,6 @@
 import styled from "@emotion/styled";
+import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
-import { useBackNavigation } from "@shared/hooks/useBackNavigation";
 import { ROUTES } from "@constants/routes";
 
 const S = {
@@ -9,7 +9,7 @@ const S = {
     align-items: center;
     margin-bottom: 1rem;
   `,
-  BackButton: styled.button`
+  BackButton: styled(Link)`
     background: none;
     border: none;
     padding: 0;
@@ -22,6 +22,7 @@ const S = {
     text-transform: uppercase;
     letter-spacing: 0.1em;
     color: var(--text-secondary);
+    text-decoration: none;
     cursor: pointer;
     transition: color 0.2s ease;
 
@@ -45,12 +46,10 @@ const S = {
 };
 
 const WishlistHeader = ({ itemCount = 0 }) => {
-  const goBack = useBackNavigation(ROUTES.HOME);
-
   return (
     <>
       <S.BackLinkWrapper>
-        <S.BackButton onClick={goBack}>
+        <S.BackButton to={ROUTES.HOME}>
           <ArrowLeft size={16} /> Continue Shopping
         </S.BackButton>
       </S.BackLinkWrapper>

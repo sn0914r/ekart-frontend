@@ -1,117 +1,166 @@
 import styled from "@emotion/styled";
 import { Link } from "react-router-dom";
-import { Package, ShoppingBag, Heart, ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { ROUTES } from "@constants/routes";
 
 const S = {
-  StatsContainer: styled.div`
+  StatsStrip: styled.div`
     width: 100%;
     margin-bottom: 2.5rem;
-  `,
-  StatsGrid: styled.div`
+    background-color: var(--color-subtle-bg);
+    border: 1px solid var(--color-border-light);
+    border-radius: 4px;
+    overflow: hidden;
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 1rem;
 
     @media (max-width: 576px) {
       grid-template-columns: 1fr;
-      gap: 0.75rem;
     }
   `,
-  StatCard: styled(Link)`
-    background: var(--bg-primary, #ffffff);
-    border: 1px solid var(--color-border-light, #eeeeee);
-    border-radius: 8px;
-    padding: 1.5rem 1.25rem;
+  HoverOverlay: styled.div`
+    position: absolute;
+    inset: 0;
+    background-color: var(--color-black);
+    color: var(--bg-white);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    font-family: var(--font-sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.14em;
+    opacity: 0;
+    transform: translateY(100%);
+    will-change: transform, opacity;
+    transition:
+      transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    pointer-events: none;
+
+    span,
+    svg {
+      opacity: 0;
+      transform: translateY(8px);
+      transition:
+        transform 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s,
+        opacity 0.35s ease 0.08s;
+    }
+
+    @media (hover: none) {
+      display: none;
+    }
+  `,
+  StatCell: styled(Link)`
+    position: relative;
+    overflow: hidden;
+    padding: 1.35rem 1.5rem;
     display: flex;
     flex-direction: column;
-    align-items: flex-start;
+    justify-content: space-between;
+    gap: 0.75rem;
     text-decoration: none;
     color: inherit;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.02);
-    transition: all 0.2s ease;
+    border-right: 1px solid var(--color-border-light);
 
-    &:hover {
-      border-color: var(--color-black);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
-      transform: translateY(-2px);
+    &:last-of-type {
+      border-right: none;
+    }
+
+    &:hover .stat-hover-overlay,
+    &:focus-visible .stat-hover-overlay {
+      opacity: 1;
+      transform: translateY(0);
+
+      span,
+      svg {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @media (max-width: 576px) {
+      border-right: none;
+      border-bottom: 1px solid var(--color-border-light);
+      flex-direction: row;
+      align-items: center;
+      padding: 1.15rem 1.25rem;
+
+      &:last-of-type {
+        border-bottom: none;
+      }
     }
   `,
-  StatHeader: styled.div`
+  StatTop: styled.div`
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    margin-bottom: 0.85rem;
-  `,
-  StatIconWrap: styled.div`
-    width: 36px;
-    height: 36px;
-    border-radius: 6px;
-    background-color: var(--color-subtle-bg, #f9f9f9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--text-primary);
-  `,
-  StatValue: styled.span`
-    font-family: var(--font-serif);
-    font-size: 2rem;
-    font-weight: 500;
-    color: var(--text-primary);
-    line-height: 1.1;
-    margin-bottom: 0.25rem;
+    gap: 0.5rem;
   `,
   StatLabel: styled.span`
     font-family: var(--font-sans);
-    font-size: 0.75rem;
+    font-size: 0.7rem;
     font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.12em;
     color: var(--text-secondary);
+    opacity: 0.65;
+  `,
+  StatValue: styled.span`
+    font-family: var(--font-serif);
+    font-size: 2.15rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    line-height: 1;
+    letter-spacing: var(--letter-spacing-tight);
   `,
 };
 
 const UserStats = ({ stats }) => {
   if (!stats) return null;
 
+  const items = [
+    {
+      label: "Orders Placed",
+      actionText: "Go to Orders",
+      value: stats.totalOrders ?? 0,
+      to: ROUTES.ORDERS.LIST,
+    },
+    {
+      label: "Items In Bag",
+      actionText: "Go to Bag",
+      value: stats.cartItemsCount ?? 0,
+      to: ROUTES.CART,
+    },
+    {
+      label: "Saved Items",
+      actionText: "Go to Wishlist",
+      value: stats.wishlistItemsCount ?? 0,
+      to: ROUTES.WISHLIST.BASE,
+    },
+  ];
+
   return (
-    <S.StatsContainer>
-      <S.StatsGrid>
-        <S.StatCard to={ROUTES.ORDERS.LIST}>
-          <S.StatHeader>
-            <S.StatIconWrap>
-              <Package size={18} strokeWidth={1.5} />
-            </S.StatIconWrap>
-            <ArrowUpRight size={15} color="var(--color-muted)" />
-          </S.StatHeader>
-          <S.StatValue>{stats.totalOrders ?? 0}</S.StatValue>
-          <S.StatLabel>Orders Placed</S.StatLabel>
-        </S.StatCard>
+    <S.StatsStrip>
+      {items.map((item) => (
+        <S.StatCell key={item.label} to={item.to}>
+          <S.StatTop>
+            <S.StatLabel>{item.label}</S.StatLabel>
+            <ArrowUpRight size={14} opacity={0.45} />
+          </S.StatTop>
+          <S.StatValue>{item.value}</S.StatValue>
 
-        <S.StatCard to={ROUTES.CART}>
-          <S.StatHeader>
-            <S.StatIconWrap>
-              <ShoppingBag size={18} strokeWidth={1.5} />
-            </S.StatIconWrap>
-            <ArrowUpRight size={15} color="var(--color-muted)" />
-          </S.StatHeader>
-          <S.StatValue>{stats.cartItemsCount ?? 0}</S.StatValue>
-          <S.StatLabel>Items In Bag</S.StatLabel>
-        </S.StatCard>
-
-        <S.StatCard to={ROUTES.WISHLIST.BASE}>
-          <S.StatHeader>
-            <S.StatIconWrap>
-              <Heart size={18} strokeWidth={1.5} />
-            </S.StatIconWrap>
-            <ArrowUpRight size={15} color="var(--color-muted)" />
-          </S.StatHeader>
-          <S.StatValue>{stats.wishlistItemsCount ?? 0}</S.StatValue>
-          <S.StatLabel>Saved Items</S.StatLabel>
-        </S.StatCard>
-      </S.StatsGrid>
-    </S.StatsContainer>
+          <S.HoverOverlay className="stat-hover-overlay" aria-hidden="true">
+            <span>{item.actionText}</span>
+            <ArrowRight size={14} />
+          </S.HoverOverlay>
+        </S.StatCell>
+      ))}
+    </S.StatsStrip>
   );
 };
 
